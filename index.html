@@ -1,43 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Format and display WhatsApp chat logs in a readable way.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Open, search and analyze exported WhatsApp chats 100% in your browser. Nothing is uploaded.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f0f2f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202c33" media="(prefers-color-scheme: dark)">
   <title>WhatsApp Chat Viewer</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <h1>WhatsApp Chat Viewer</h1>
-    <div class="header-controls">
-      <div class="theme-toggle-container">
-        <button id="swap-toggle" class="swap-button" aria-label="Swap message sides">
-          🔄 Switch Chat
-        </button>
-        <input type="checkbox" id="theme-toggle" aria-label="Toggle theme">
-        <label for="theme-toggle" class="theme-toggle-label">
-          <span class="theme-toggle-slider"></span>
-          <span class="theme-toggle-emoji sun">☀️</span>
-          <span class="theme-toggle-emoji moon">🌙</span>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18V3z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button id="btn-back" class="icon-btn" hidden data-i18n-attr="aria-label:back;title:back"><svg><use href="#i-back"/></svg></button>
+    <div id="brand" class="brand">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span data-i18n="appName">Visor de chats</span>
+    </div>
+    <button id="chat-head" class="chat-head" hidden type="button">
+      <span id="avatar" class="avatar"></span>
+      <span class="chat-head-text">
+        <span id="chat-title" class="chat-title"></span>
+        <span id="chat-sub" class="chat-sub"></span>
+      </span>
+    </button>
+    <div class="actions">
+      <span id="chat-actions" class="chat-actions" hidden>
+        <button id="btn-search" class="icon-btn" data-i18n-attr="aria-label:search;title:search"><svg><use href="#i-search"/></svg></button>
+        <label class="icon-btn date-btn wide-only" data-i18n-attr="title:jumpToDate">
+          <svg><use href="#i-calendar"/></svg>
+          <input id="jump-date" type="date" data-i18n-attr="aria-label:jumpToDate">
         </label>
-      </div>
+        <button id="btn-gallery" class="icon-btn wide-only" data-i18n-attr="aria-label:gallery;title:gallery"><svg><use href="#i-image"/></svg></button>
+        <button id="btn-stats" class="icon-btn" data-i18n-attr="aria-label:stats;title:stats"><svg><use href="#i-chart"/></svg></button>
+        <button id="btn-menu" class="icon-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-attr="aria-label:menu;title:menu"><svg><use href="#i-more"/></svg></button>
+      </span>
+      <button id="btn-theme" class="icon-btn theme-btn" data-i18n-attr="aria-label:theme"><svg><use href="#i-theme"/></svg></button>
+    </div>
+    <div id="menu" class="menu" role="menu" hidden>
+      <button role="menuitem" data-action="gallery" class="narrow-only" data-i18n="gallery">Multimedia</button>
+      <button role="menuitem" data-action="date" class="narrow-only" data-i18n="jumpToDate">Ir a una fecha</button>
+      <button role="menuitem" data-action="export" data-i18n="export">Exportar</button>
+      <button role="menuitem" data-action="save" data-i18n="saveOnDevice">Guardar en este dispositivo</button>
+      <button role="menuitem" data-action="settings" data-i18n="settings">Ajustes</button>
     </div>
   </header>
 
-  <!-- File Input Section -->
-  <section class="file-input-container">
-    <label class="file-input-label" for="file-input">
-      <span>Choose a file</span>
-    </label>
-    <input type="file" id="file-input" accept=".txt">
-  </section>
+  <div id="searchbar" class="searchbar" hidden>
+    <div class="search-row">
+      <div class="search-field">
+        <svg><use href="#i-search"/></svg>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:searchPlaceholder;aria-label:search">
+      </div>
+      <span id="search-count" class="search-count" aria-live="polite"></span>
+      <button id="search-prev" class="icon-btn" data-i18n-attr="aria-label:prev;title:prev"><svg><use href="#i-up"/></svg></button>
+      <button id="search-next" class="icon-btn" data-i18n-attr="aria-label:next;title:next"><svg><use href="#i-down"/></svg></button>
+      <button id="search-list" class="icon-btn" data-i18n-attr="aria-label:results;title:results"><svg><use href="#i-list"/></svg></button>
+      <button id="search-filters" class="icon-btn" aria-expanded="false" data-i18n-attr="aria-label:filters;title:filters"><svg><use href="#i-filter"/></svg></button>
+      <button id="search-close" class="icon-btn" data-i18n-attr="aria-label:close;title:close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="filter-row" class="filter-row" hidden>
+      <select id="f-sender" data-i18n-attr="aria-label:allSenders"></select>
+      <select id="f-kind" data-i18n-attr="aria-label:filters">
+        <option value="all" data-i18n="kindAll"></option>
+        <option value="text" data-i18n="kindText"></option>
+        <option value="media" data-i18n="kindMedia"></option>
+        <option value="links" data-i18n="kindLinks"></option>
+        <option value="deleted" data-i18n="kindDeleted"></option>
+        <option value="poll" data-i18n="kindPolls"></option>
+      </select>
+      <label><span data-i18n="from"></span> <input id="f-from" type="date"></label>
+      <label><span data-i18n="to"></span> <input id="f-to" type="date"></label>
+      <button id="f-clear" class="btn small" data-i18n="clearFilters"></button>
+      <span id="f-count" class="hint"></span>
+    </div>
+  </div>
 
-  <!-- Chat Display Section -->
-  <main id="chat-container" aria-live="polite"></main>
-  <div id="loading" class="loading-spinner" aria-live="polite"></div>
-  <!-- Script -->
-  <script src="script.js"></script>
+  <main id="main">
+    <section id="home" class="home">
+      <div class="home-inner">
+        <h1 data-i18n="appName">Visor de chats</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+
+        <label id="dropzone" class="dropzone" for="file-input">
+          <svg class="drop-icon"><use href="#i-upload"/></svg>
+          <strong data-i18n="dropTitle"></strong>
+          <span class="hint" data-i18n="dropHint"></span>
+          <span class="btn primary" data-i18n="chooseFile"></span>
+          <input id="file-input" type="file" accept=".txt,.zip,text/plain,application/zip">
+        </label>
+        <p class="center">
+          <span data-i18n="or"></span>
+          <button id="btn-demo" class="link-btn" type="button" data-i18n="tryDemo"></button>
+        </p>
+        <p class="center hint" data-i18n="pasteHint"></p>
+
+        <section id="saved" class="card" hidden>
+          <h2 data-i18n="savedChats"></h2>
+          <ul id="saved-list" class="saved-list"></ul>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="howTo"></h2>
+          <details open><summary data-i18n="howAndroid"></summary><p data-i18n="howAndroidSteps"></p></details>
+          <details><summary data-i18n="howIphone"></summary><p data-i18n="howIphoneSteps"></p></details>
+        </section>
+
+        <section class="card privacy">
+          <h2><svg class="inline-icon"><use href="#i-lock"/></svg> <span data-i18n="privacyTitle"></span></h2>
+          <p data-i18n="privacyText"></p>
+        </section>
+        <p class="center hint small" data-i18n="shortcuts"></p>
+      </div>
+    </section>
+
+    <section id="chat" class="chat" hidden>
+      <div id="me-banner" class="me-banner" hidden>
+        <span data-i18n="whoAreYou"></span>
+        <span id="me-choices" class="me-choices"></span>
+        <button id="me-dismiss" class="icon-btn small" data-i18n-attr="aria-label:close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="scroll-wrap">
+        <div id="scroller" class="scroller" tabindex="0" role="log" aria-live="off"></div>
+        <div id="date-pill" class="date-pill" aria-hidden="true"></div>
+        <div class="fab-stack">
+          <button id="btn-top" class="fab" data-i18n-attr="aria-label:toTop;title:toTop"><svg><use href="#i-up"/></svg></button>
+          <button id="btn-bottom" class="fab" data-i18n-attr="aria-label:toBottom;title:toBottom"><svg><use href="#i-down"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="panel" class="panel" hidden role="dialog" aria-modal="false" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <button id="panel-close" class="icon-btn" data-i18n-attr="aria-label:close;title:close"><svg><use href="#i-close"/></svg></button>
+      <h2 id="panel-title"></h2>
+    </div>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <span id="lb-info" class="lb-info"></span>
+      <button id="lb-goto" class="btn small" data-i18n="goToMessage"></button>
+      <a id="lb-download" class="btn small" data-i18n="download"></a>
+      <button id="lb-close" class="icon-btn" data-i18n-attr="aria-label:close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <button id="lb-prev" class="lb-nav prev" aria-label="‹">‹</button>
+    <img id="lb-img" alt="">
+    <button id="lb-next" class="lb-nav next" aria-label="›">›</button>
+  </div>
+
+  <div id="progress" class="progress" hidden>
+    <div class="progress-box">
+      <span id="progress-text"></span>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+  </div>
+  <div id="drop-overlay" class="drop-overlay" hidden><span data-i18n="dropTitle"></span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
 </body>
 </html>

@@ -1,0 +1,15 @@
+[12/31/24, 10:30:15 PM] Alice: ‎Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.
+[12/31/24, 10:31:02 PM] Alice: Happy new year! 🎉
+[12/31/24, 10:31:40 PM] Bob: Thanks!
+This is a second line
+and a third one
+‎[12/31/24, 10:32:00 PM] Bob: ‎image omitted
+[12/31/24, 10:33:00 PM] Alice: ‎audio omitted
+[12/31/24, 10:34:00 PM] Alice: ‎This message was deleted.
+[12/31/24, 10:35:00 PM] Bob: I meant this‎ <This message was edited>
+[1/1/25, 12:00:00 AM] Bob: ‎<attached: 00000012-PHOTO-2025-01-01-00-00-00.jpg>
+[1/1/25, 12:01:00 AM] Alice: ‎Bob changed the group description
+[1/13/25, 9:05:00 AM] Alice: ‎POLL:
+‎Where do we eat?
+‎OPTION: Pizza (2 votes)
+‎OPTION: Sushi (1 vote)
